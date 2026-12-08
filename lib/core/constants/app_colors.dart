@@ -1,45 +1,45 @@
 import 'package:flutter/material.dart';
 
-/// App color palette designed for high-contrast, modern developer portfolios.
-/// Provides rich dark mode tones (slate/indigo/cyan) and clean light mode tones.
+/// App color palette designed for high-contrast, award-winning creative technology portfolios.
+/// Provides rich dark mode tones (slate/indigo/cyan) and a premium editorial soft ivory light mode.
 abstract class AppColors {
-  // Dark Theme Palette (Default for modern tech portfolios)
+  // Dark Theme Palette (Modern Tech Studio)
   static const Color darkBackground = Color(0xFF0B0F19);
   static const Color darkSurface = Color(0xFF111827);
   static const Color darkCard = Color(0xFF1E293B);
   static const Color darkCardHover = Color(0xFF273549);
   static const Color darkBorder = Color(0xFF334155);
 
-  // Light Theme Palette
-  static const Color lightBackground = Color(0xFFF8FAFC);
+  // Light Theme Palette (Premium Editorial Soft Ivory / Apple-grade aesthetic)
+  static const Color lightBackground = Color(0xFFFBFBFD);
   static const Color lightSurface = Color(0xFFFFFFFF);
   static const Color lightCard = Color(0xFFFFFFFF);
-  static const Color lightCardHover = Color(0xFFF1F5F9);
-  static const Color lightBorder = Color(0xFFE2E8F0);
+  static const Color lightCardHover = Color(0xFFF5F5F7);
+  static const Color lightBorder = Color(0xFFE5E5EA);
 
   // Accent & Brand Colors
-  static const Color primary = Color(0xFF38BDF8); // Electric Sky / Flutter Cyan
-  static const Color primaryDark = Color(0xFF0284C7);
-  static const Color secondary = Color(0xFF818CF8); // Indigo Purple
-  static const Color accent = Color(0xFF34D399); // Mint Emerald (Success / Live)
-  static const Color warning = Color(0xFFFBBF24); // Amber
-  static const Color error = Color(0xFFF87171);
+  static const Color primary = Color(0xFF0066CC); // Editorial Apple Blue / Vibrant Cyan
+  static const Color primaryDark = Color(0xFF004499);
+  static const Color secondary = Color(0xFF5856D6); // Rich Indigo Purple
+  static const Color accent = Color(0xFF34C759); // Vibrant Emerald (Success / Live)
+  static const Color warning = Color(0xFFFF9500); // Warm Amber
+  static const Color error = Color(0xFFFF3B30); // Vibrant Red
 
   // Gradients
   static const LinearGradient primaryGradient = LinearGradient(
-    colors: [Color(0xFF38BDF8), Color(0xFF818CF8)],
+    colors: [Color(0xFF0066CC), Color(0xFF5856D6)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient accentGradient = LinearGradient(
-    colors: [Color(0xFF818CF8), Color(0xFFC084FC)],
+    colors: [Color(0xFF5856D6), Color(0xFFAF52DE)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
 
   static const LinearGradient cardGlowGradient = LinearGradient(
-    colors: [Color(0x2238BDF8), Color(0x05818CF8)],
+    colors: [Color(0x220066CC), Color(0x055856D6)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
   );
@@ -49,8 +49,8 @@ abstract class AppColors {
   static const Color textSecondaryDark = Color(0xFF94A3B8);
   static const Color textMutedDark = Color(0xFF64748B);
 
-  // Text Colors - Light Mode
-  static const Color textPrimaryLight = Color(0xFF0F172A);
-  static const Color textSecondaryLight = Color(0xFF475569);
-  static const Color textMutedLight = Color(0xFF94A3B8);
+  // Text Colors - Light Mode (Rich Charcoal)
+  static const Color textPrimaryLight = Color(0xFF1D1D1F);
+  static const Color textSecondaryLight = Color(0xFF48484A);
+  static const Color textMutedLight = Color(0xFF8E8E93);
 }

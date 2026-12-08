@@ -18,13 +18,29 @@ void main() {
       ),
     );
 
-    // Pump initial frames
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
 
-    // Verify key portfolio developer info exists
     expect(find.text(AppStrings.developerName), findsWidgets);
     expect(find.text(AppStrings.openToWorkBadge), findsOneWidget);
+  });
+
+  testWidgets('PortfolioApp renders on mobile viewport without overflow',
+      (WidgetTester tester) async {
+    tester.view.physicalSize = const Size(430, 932);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(() => tester.view.resetPhysicalSize());
+
+    await tester.pumpWidget(
+      const ProviderScope(
+        child: PortfolioApp(),
+      ),
+    );
+
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.text(AppStrings.developerName), findsWidgets);
   });
 
   test('ThemeNotifier toggles theme state correctly', () {

@@ -5,6 +5,8 @@ import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/app_typography.dart';
 import '../../../core/theme/theme_provider.dart';
 import '../../../core/utils/responsive_layout.dart';
+import '../../../core/widgets/immersive_particle_background.dart';
+import '../../../core/widgets/scroll_reveal_animator.dart';
 import '../../about/presentation/about_section.dart';
 import '../../contact/presentation/contact_section.dart';
 import '../../experience/presentation/experience_section.dart';
@@ -79,11 +81,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ),
                   ),
                   const SizedBox(width: 10),
-                  Text(
-                    AppStrings.developerName,
-                    style: AppTypography.titleLarge(context).copyWith(
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16,
+                  Flexible(
+                    child: Text(
+                      AppStrings.developerName,
+                      style: AppTypography.titleLarge(context).copyWith(
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16,
+                      ),
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ],
@@ -94,7 +99,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   onPressed: () => ref.read(themeModeProvider.notifier).toggleTheme(),
                   icon: Icon(
                     isDark ? Icons.light_mode_rounded : Icons.dark_mode_rounded,
-                    color: isDark ? AppColors.warning : AppColors.textPrimaryLight,
+                    color: isDark ? AppColors.warning : AppColors.primary,
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -138,52 +143,64 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             ),
           ),
 
-          // Main Scrollable Content
-          SingleChildScrollView(
-            controller: _scrollController,
-            child: Column(
-              children: [
-                if (isDesktop) const SizedBox(height: 80), // Space for floating navbar
+          // Immersive Ambient Particle Mesh Background
+          ImmersiveParticleBackground(
+            child: SingleChildScrollView(
+              controller: _scrollController,
+              child: Column(
+                children: [
+                  if (isDesktop) const SizedBox(height: 80), // Space for floating navbar
 
-                // Hero Section
-                Container(
-                  key: navNotifier.sectionKeys[NavigationSection.home],
-                  child: const HeroSection(),
-                ),
+                  // Hero Section
+                  Container(
+                    key: navNotifier.sectionKeys[NavigationSection.home],
+                    child: const HeroSection(),
+                  ),
 
-                // About Section
-                Container(
-                  key: navNotifier.sectionKeys[NavigationSection.about],
-                  child: const AboutSection(),
-                ),
+                  // About Section
+                  ScrollRevealAnimator(
+                    child: Container(
+                      key: navNotifier.sectionKeys[NavigationSection.about],
+                      child: const AboutSection(),
+                    ),
+                  ),
 
-                // Skills Section
-                Container(
-                  key: navNotifier.sectionKeys[NavigationSection.skills],
-                  child: const SkillsSection(),
-                ),
+                  // Skills Section
+                  ScrollRevealAnimator(
+                    child: Container(
+                      key: navNotifier.sectionKeys[NavigationSection.skills],
+                      child: const SkillsSection(),
+                    ),
+                  ),
 
-                // Experience Section
-                Container(
-                  key: navNotifier.sectionKeys[NavigationSection.experience],
-                  child: const ExperienceSection(),
-                ),
+                  // Experience Section
+                  ScrollRevealAnimator(
+                    child: Container(
+                      key: navNotifier.sectionKeys[NavigationSection.experience],
+                      child: const ExperienceSection(),
+                    ),
+                  ),
 
-                // Projects Section
-                Container(
-                  key: navNotifier.sectionKeys[NavigationSection.projects],
-                  child: const ProjectsSection(),
-                ),
+                  // Projects Section
+                  ScrollRevealAnimator(
+                    child: Container(
+                      key: navNotifier.sectionKeys[NavigationSection.projects],
+                      child: const ProjectsSection(),
+                    ),
+                  ),
 
-                // Contact Section
-                Container(
-                  key: navNotifier.sectionKeys[NavigationSection.contact],
-                  child: const ContactSection(),
-                ),
+                  // Contact Section
+                  ScrollRevealAnimator(
+                    child: Container(
+                      key: navNotifier.sectionKeys[NavigationSection.contact],
+                      child: const ContactSection(),
+                    ),
+                  ),
 
-                // Footer Section
-                const FooterSection(),
-              ],
+                  // Footer Section
+                  const FooterSection(),
+                ],
+              ),
             ),
           ),
 
@@ -206,7 +223,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           ? FloatingActionButton.small(
               tooltip: 'Back to top',
               backgroundColor: AppColors.primary,
-              foregroundColor: const Color(0xFF0B0F19),
+              foregroundColor: Colors.white,
               onPressed: () {
                 _scrollController.animateTo(
                   0,

@@ -50,12 +50,15 @@ class CustomChip extends StatelessWidget {
               ),
               const SizedBox(width: 6),
             ],
-            Text(
-              label,
-              style: AppTypography.codeFont(
-                fontSize: 12,
-                fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
-                color: isSelected ? accentColor : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85),
+            Flexible(
+              child: Text(
+                label,
+                overflow: TextOverflow.ellipsis,
+                style: AppTypography.codeFont(
+                  fontSize: 12,
+                  fontWeight: isSelected ? FontWeight.w600 : FontWeight.w500,
+                  color: isSelected ? accentColor : Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.85),
+                ),
               ),
             ),
           ],

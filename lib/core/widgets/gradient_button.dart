@@ -60,12 +60,15 @@ class _GradientButtonState extends State<GradientButton> {
                   Icon(widget.icon, size: 18, color: AppColors.primary),
                   const SizedBox(width: 8),
                 ],
-                Text(
-                  widget.text,
-                  style: TextStyle(
-                    color: _isHovered ? AppColors.primary : Theme.of(context).colorScheme.onSurface,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 14,
+                Flexible(
+                  child: Text(
+                    widget.text,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      color: _isHovered ? AppColors.primary : Theme.of(context).colorScheme.onSurface,
+                      fontWeight: FontWeight.w600,
+                      fontSize: 14,
+                    ),
                   ),
                 ),
               ],
@@ -109,15 +112,18 @@ class _GradientButtonState extends State<GradientButton> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (widget.icon != null) ...[
-                Icon(widget.icon, size: 18, color: const Color(0xFF0B0F19)),
+                Icon(widget.icon, size: 18, color: Colors.white),
                 const SizedBox(width: 8),
               ],
-              Text(
-                widget.text,
-                style: const TextStyle(
-                  color: Color(0xFF0B0F19),
-                  fontWeight: FontWeight.w700,
-                  fontSize: 14,
+              Flexible(
+                child: Text(
+                  widget.text,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 14,
+                  ),
                 ),
               ),
             ],

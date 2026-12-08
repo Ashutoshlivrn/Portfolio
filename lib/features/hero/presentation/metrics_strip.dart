@@ -27,7 +27,7 @@ class MetricsStrip extends StatelessWidget {
           crossAxisCount: 2,
           crossAxisSpacing: 12,
           mainAxisSpacing: 12,
-          childAspectRatio: 1.4,
+          childAspectRatio: 1.5,
         ),
         itemCount: metrics.length,
         itemBuilder: (context, index) {
@@ -72,7 +72,7 @@ class _MetricItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedGlassCard(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.center,
@@ -82,15 +82,15 @@ class _MetricItem extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(icon, size: 20, color: AppColors.primary),
-                const SizedBox(width: 8),
+                Icon(icon, size: 18, color: AppColors.primary),
+                const SizedBox(width: 6),
                 ShaderMask(
                   shaderCallback: (bounds) => AppColors.primaryGradient.createShader(bounds),
                   child: Text(
                     value,
                     style: AppTypography.displayMedium(context).copyWith(
                       fontWeight: FontWeight.w900,
-                      fontSize: 28,
+                      fontSize: 24,
                       color: Colors.white,
                     ),
                   ),
@@ -98,14 +98,17 @@ class _MetricItem extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(height: 6),
-          Text(
-            label,
-            textAlign: TextAlign.center,
-            style: AppTypography.bodyMedium(context).copyWith(
-              fontSize: 13,
-              fontWeight: FontWeight.w500,
-              color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.75),
+          const SizedBox(height: 4),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              label,
+              textAlign: TextAlign.center,
+              style: AppTypography.bodyMedium(context).copyWith(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.75),
+              ),
             ),
           ),
         ],

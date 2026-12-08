@@ -97,18 +97,26 @@ class _CategoryCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedGlassCard(
+      hoverBorderColor: AppColors.primary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(10),
+                  gradient: AppColors.primaryGradient,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.3),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
-                child: Icon(category.icon, color: AppColors.primary, size: 20),
+                child: Icon(category.icon, color: Colors.white, size: 22),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -167,6 +175,7 @@ class _SkillRow extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: AppColors.primary.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(4),
+                        border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
                       ),
                       child: Text(
                         'Core',
@@ -192,19 +201,26 @@ class _SkillRow extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 8),
-        // Proficiency progress bar
-        ClipRRect(
-          borderRadius: BorderRadius.circular(4),
-          child: LinearProgressIndicator(
-            value: skill.proficiency,
-            minHeight: 6,
-            backgroundColor: Theme.of(context).brightness == Brightness.dark
-                ? AppColors.darkBorder
-                : AppColors.lightBorder,
-            valueColor: AlwaysStoppedAnimation<Color>(
-              skill.isHighlight ? AppColors.primary : AppColors.secondary,
-            ),
-          ),
+        // Proficiency progress bar with smooth tween
+        TweenAnimationBuilder<double>(
+          duration: const Duration(milliseconds: 1200),
+          curve: Curves.easeOutCubic,
+          tween: Tween<double>(begin: 0.0, end: skill.proficiency),
+          builder: (context, value, _) {
+            return ClipRRect(
+              borderRadius: BorderRadius.circular(6),
+              child: LinearProgressIndicator(
+                value: value,
+                minHeight: 8,
+                backgroundColor: Theme.of(context).brightness == Brightness.dark
+                    ? AppColors.darkBorder
+                    : AppColors.lightBorder,
+                valueColor: AlwaysStoppedAnimation<Color>(
+                  skill.isHighlight ? AppColors.primary : AppColors.secondary,
+                ),
+              ),
+            );
+          },
         ),
       ],
     );

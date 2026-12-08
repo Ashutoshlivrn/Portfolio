@@ -65,24 +65,35 @@ class _ContactDetailsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedGlassCard(
+      hoverBorderColor: AppColors.primary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.15),
-                  borderRadius: BorderRadius.circular(10),
+                  gradient: AppColors.primaryGradient,
+                  borderRadius: BorderRadius.circular(12),
+                  boxShadow: [
+                    BoxShadow(
+                      color: AppColors.primary.withValues(alpha: 0.3),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
                 ),
-                child: const Icon(Icons.forum_rounded, color: AppColors.primary, size: 20),
+                child: const Icon(Icons.forum_rounded, color: Colors.white, size: 22),
               ),
               const SizedBox(width: 14),
-              Text(
-                'Let\'s Collaborate',
-                style: AppTypography.titleLarge(context).copyWith(
-                  fontWeight: FontWeight.w700,
+              Flexible(
+                child: Text(
+                  'Let\'s Collaborate',
+                  style: AppTypography.titleLarge(context).copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
+                  overflow: TextOverflow.ellipsis,
                 ),
               ),
             ],
@@ -161,9 +172,9 @@ class _ContactInfoTile extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              padding: const EdgeInsets.all(8),
+              padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: AppColors.primary.withValues(alpha: 0.1),
+                color: AppColors.primary.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(8),
               ),
               child: Icon(icon, size: 18, color: AppColors.primary),
@@ -233,6 +244,7 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
     final controller = ref.read(contactControllerProvider.notifier);
 
     return AnimatedGlassCard(
+      hoverBorderColor: AppColors.secondary,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -255,11 +267,11 @@ class _ContactFormState extends ConsumerState<_ContactForm> {
               decoration: BoxDecoration(
                 color: AppColors.accent.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.accent),
+                border: Border.all(color: AppColors.accent, width: 1.5),
               ),
               child: Column(
                 children: [
-                  const Icon(Icons.check_circle_rounded, color: AppColors.accent, size: 40),
+                  const Icon(Icons.check_circle_rounded, color: AppColors.accent, size: 44),
                   const SizedBox(height: 12),
                   Text(
                     'Message Prepared & Email Launched!',
